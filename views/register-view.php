@@ -1,29 +1,48 @@
 <main class="form-signin w-auto m-auto">
-    <form>
+    <form class="needs-validation" novalidate id="signupForm">
         <h1 class="h3 mb-3 fw-normal text-center">Create an account</h1>
-        
+
         <div class="form-floating mb-3">
-            <input type="text" class="form-control" id="floatingName" placeholder="John Doe" required>
-            <label for="floatingName">Full name</label>
+            <input type="text" class="form-control" id="username" placeholder="Username" required>
+            <label for="username">Username</label>
+            <div class="invalid-feedback">Required</div>
         </div>
 
         <div class="form-floating mb-3">
-            <input type="email" class="form-control" id="floatingEmail" placeholder="name@example.com" required>
-            <label for="floatingEmail">Email address</label>
+            <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+            <label for="email">Email address</label>
+            <div class="invalid-feedback" id="emailFeedback">Required</div>
         </div>
 
         <div class="form-floating mb-3">
-            <input type="password" class="form-control" id="floatingPassword" placeholder="Password" required>
-            <label for="floatingPassword">Password</label>
+            <input type="password" class="form-control" id="password" placeholder="Password" required>
+            <label for="password">Password</label>
+            <div class="form-text" id="passwordHelp">Must be at least 8 characters and <br>include a letter and a number.</div>
         </div>
 
         <div class="form-floating mb-3">
-            <input type="password" class="form-control" id="floatingConfirmPassword" placeholder="Confirm Password" required>
-            <label for="floatingConfirmPassword">Confirm password</label>
+            <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required>
+            <label for="confirmPassword">Confirm password</label>
+            <div class="invalid-feedback">Passwords do not match.</div>
+        </div>
+
+        <div class="form-floating mb-3">
+            <select class="form-select" name="role" required id="role">
+                <option value="member">Member</option>
+                <option value="librarian">Librarian</option>
+            </select>
+            <label for="role">Choose a role:</label>
+            <div class="invalid-feedback">Required</div>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="code" required>
+            <label for="code">Registration Code</label>
+            <div class="invalid-feedback">Required</div>
         </div>
 
         <button class="btn btn-primary btn-responsive d-block mx-auto" type="submit">Sign up</button>
-        
+
         <p class="mt-3 mb-0 text-center text-body-secondary">
             Already have an account? <a href="/signin" class="text-decoration-none">Sign in</a>
         </p>
