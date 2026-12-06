@@ -60,7 +60,11 @@ body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-h1, h2, h3, .card-title, .navbar-brand {
+h1,
+h2,
+h3,
+.card-title,
+.navbar-brand {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 600;
 }
@@ -101,4 +105,36 @@ h1, h2, h3, .card-title, .navbar-brand {
   left: 24px;
   z-index: 1000;
   border: 1px solid #dfdcd5;
+}
+
+.nav-link.active {
+  color: #9e1b32 !important;
+  font-weight: 600;
+}
+
+.nav-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  max-width: 32px;
+  max-height: 32px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-color: #9e1b32;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid #dfdcd5;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+img.nav-avatar {
+  display: block;
 }

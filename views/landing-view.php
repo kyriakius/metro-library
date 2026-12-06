@@ -27,7 +27,7 @@
                         <p class="card-text text-secondary flex-grow-1">Discover thousands of books across a wide
                             variety of genres
                             and topics.</p>
-                        <a href="" class="btn btn-primary btn-responsive">Browse Catalog</a>
+                        <a href="/books" class="btn btn-primary btn-responsive">Browse Catalog</a>
                     </div>
                 </div>
             </div>

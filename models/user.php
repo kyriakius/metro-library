@@ -47,7 +47,7 @@ class User
         $identifier = trim($identifier);
 
         $stmt = $db->prepare(
-            'SELECT id, username, password, email, user_type_id FROM users WHERE username = ? OR email = ? LIMIT 1'
+            'SELECT id, username, password, email, user_type_id, avatar FROM users WHERE username = ? OR email = ? LIMIT 1'
         );
         $stmt->bind_param('ss', $identifier, $identifier);
         $stmt->execute();
@@ -59,9 +59,19 @@ class User
                 'user_id' => (int) $user['id'],
                 'username' => $user['username'],
                 'role_id' => (int) $user['user_type_id'],
+                'avatar' => $user['avatar'],
             ];
         }
 
         return null;
+    }
+
+    public static function updateAvatar(int $userId, string $avatarPath): bool
+    {
+        $db = getDb();
+        $stmt = $db->prepare('UPDATE users SET avatar = ? WHERE id = ?');
+        $stmt->bind_param('si', $avatarPath, $userId);
+
+        return $stmt->execute();
     }
 }
