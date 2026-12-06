@@ -1,21 +1,21 @@
 <main class="form-signin w-auto m-auto">
-    <form class="needs-validation" novalidate id="signupForm">
+    <form class="needs-validation" novalidate id="signupForm" method="POST">
         <h1 class="h3 mb-3 fw-normal text-center">Create an account</h1>
 
         <div class="form-floating mb-3">
-            <input type="text" class="form-control" id="username" placeholder="Username" required>
+            <input type="text" class="form-control" id="username" placeholder="Username" name="username" required>
             <label for="username">Username</label>
             <div class="invalid-feedback">Required</div>
         </div>
 
         <div class="form-floating mb-3">
-            <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+            <input type="email" class="form-control" id="email" placeholder="name@example.com" name="email" required>
             <label for="email">Email address</label>
             <div class="invalid-feedback" id="emailFeedback">Required</div>
         </div>
 
         <div class="form-floating mb-3">
-            <input type="password" class="form-control" id="password" placeholder="Password" required>
+            <input type="password" class="form-control" id="password" placeholder="Password" name="password" required>
             <label for="password">Password</label>
             <div class="form-text" id="passwordHelp">Must be at least 8 characters and <br>include a letter and a number.</div>
         </div>
@@ -36,7 +36,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input type="text" class="form-control" id="code" required>
+            <input type="text" class="form-control" id="code" name="code" required>
             <label for="code">Registration Code</label>
             <div class="invalid-feedback">Required</div>
         </div>
