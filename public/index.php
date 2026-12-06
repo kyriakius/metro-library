@@ -15,6 +15,9 @@ switch ($path) {
     case '/register':
         require __DIR__ . '/../controllers/register.php';
         break;
+    case '/signout':
+        require __DIR__ . '/../controllers/signout.php';
+        break;
     default:
         http_response_code(404);
         require __DIR__ . '/../views/header.php';

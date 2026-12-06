@@ -8,9 +8,10 @@ if (isset($_SESSION['lib_user'])) {
 
 $error = null;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'], $_POST['password'])) {
-    $user = User::signin($_POST['username'], $_POST['password']);
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['identifier'], $_POST['password'])) {
+    $user = User::signin($_POST['identifier'], $_POST['password']);
     if ($user) {
+        session_regenerate_id(true);
         $_SESSION['lib_user'] = $user;
         header('Location: /');
         exit;

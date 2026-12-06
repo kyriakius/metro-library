@@ -6,7 +6,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<script src="./js/signup-validation-scripts.js"></script>
+<script src="/js/signup-validation-scripts.js"></script>
 
 <script type="importmap">
     {
@@ -17,9 +17,9 @@
         "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.js": "sha256-fRxwnl7F1oxlc3UchsWMQTaexLgt14hIMYKEjoeSdZ8="
       }
     }
-  </script>
+</script>
 
-<script type="module" src="./js/leaflet.js"></script>
+<script type="module" src="/js/leaflet.js"></script>
 </body>
 
 </html>

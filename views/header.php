@@ -34,9 +34,27 @@
         </button>
         <div class="collapse navbar-collapse" id="libraryNav">
           <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-            <li class="nav-item"><a class="nav-link py-2" href="">Books</a></li>
-            <li class="nav-item"><a class="nav-link py-2" href="/#hours">Hours & Map</a></li>
-            <li class="nav-item"><a class="nav-link py-2" href="/signin">Sign In</a></li>
+            <li class="nav-item"><a class="nav-link py-2" href="/books">Books</a></li>
+            <li class="nav-item"><a class="nav-link py-2" href="/#hours">Hours &amp; Map</a></li>
+
+            <?php if (isset($_SESSION['lib_user'])): ?>
+              <?php if ($_SESSION['lib_user']['role_id'] === 1): ?>
+                <li class="nav-item"><a class="nav-link py-2" href="/manage-books">Manage Catalog</a></li>
+              <?php else: ?>
+                <li class="nav-item"><a class="nav-link py-2" href="/my-loans">My Loans</a></li>
+              <?php endif; ?>
+
+              <li class="nav-item">
+                <span class="nav-link py-2 text-secondary">
+                  Hello, <strong><?= htmlspecialchars($_SESSION['lib_user']['username'], ENT_QUOTES, 'UTF-8') ?></strong>
+                </span>
+              </li>
+              <li class="nav-item">
+                <a class="btn btn-outline-dark btn-sm" href="/signout">Sign Out</a>
+              </li>
+            <?php else: ?>
+              <li class="nav-item"><a class="nav-link py-2" href="/signin">Sign In</a></li>
+            <?php endif; ?>
           </ul>
         </div>
       </div>

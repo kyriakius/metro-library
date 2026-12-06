@@ -41,21 +41,25 @@ class User
         return $stmt->execute();
     }
 
-    public static function signin(string $username, string $password): ?array
+    public static function signin(string $identifier, string $password): ?array
     {
         $db = getDb();
+        $identifier = trim($identifier);
+
         $stmt = $db->prepare(
-            'SELECT id, username, password, email, user_type FROM users WHERE username = ? LIMIT 1'
+            'SELECT id, username, password, email, user_type_id FROM users WHERE username = ? OR email = ? LIMIT 1'
         );
-        $stmt->bind_param('s', $username);
+        $stmt->bind_param('ss', $identifier, $identifier);
         $stmt->execute();
 
         $user = $stmt->get_result()->fetch_assoc();
 
         if ($user && password_verify($password, $user['password'])) {
-            unset($user['password']);
-            $user['user_type'] = (int) $user['user_type'];
-            return $user;
+            return [
+                'user_id' => (int) $user['id'],
+                'username' => $user['username'],
+                'role_id' => (int) $user['user_type_id'],
+            ];
         }
 
         return null;
