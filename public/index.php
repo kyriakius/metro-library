@@ -28,40 +28,40 @@ switch ($path) {
         require __DIR__ . '/../controllers/upload-avatar.php';
         break;
     case '/books':
-        requireLogin('/');
+        requireLogin('/signin');
         require __DIR__ . '/../controllers/books.php';
         break;
 
     // Member-only routes (user_type_id = 2)
     case '/reserve':
         requireRole(2);
-        require __DIR__ . '/../controllers/reserve.php';
+        require __DIR__ . '/../views/placeholder-view.php';
         break;
     case '/my-reservations':
         requireRole(2);
-        require __DIR__ . '/../controllers/my-reservations.php';
+        require __DIR__ . '/../views/placeholder-view.php';
         break;
     case '/my-loans':
         requireRole(2);
-        require __DIR__ . '/../controllers/my-loans.php';
+        require __DIR__ . '/../views/placeholder-view.php';
         break;
     case '/history':
         requireRole(2);
-        require __DIR__ . '/../controllers/history.php';
+        require __DIR__ . '/../views/placeholder-view.php';
         break;
 
     // Librarian-only routes (user_type_id = 1)
     case '/manage-books':
         requireRole(1);
-        require __DIR__ . '/../controllers/manage-books.php';
+        require __DIR__ . '/../views/placeholder-view.php';
         break;
     case '/manage-reservations':
         requireRole(1);
-        require __DIR__ . '/../controllers/manage-reservations.php';
+        require __DIR__ . '/../views/placeholder-view.php';
         break;
     case '/manage-loans':
         requireRole(1);
-        require __DIR__ . '/../controllers/manage-loans.php';
+        require __DIR__ . '/../views/placeholder-view.php';
         break;
 
     default:

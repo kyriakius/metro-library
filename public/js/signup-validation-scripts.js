@@ -92,9 +92,5 @@ if (form) {
         }
 
         form.classList.add('was-validated');
-        if (password.value === confirmPassword.value && !isPasswordValid && confirmPassword.value !== "") {
-            confirmPassword.setCustomValidity("");
-            event.preventDefault();
-        }
     });
 }

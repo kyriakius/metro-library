@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../models/user.php';
 
 if (isset($_SESSION['lib_user'])) {
-    header('Location: /');
+    header('Location: /dashboard');
     exit;
 }
 
@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['identifier'], $_POST[
     if ($user) {
         session_regenerate_id(true);
         $_SESSION['lib_user'] = $user;
-        header('Location: /');
+        header('Location: /dashboard');
         exit;
     }
     $error = 'Invalid username or password.';

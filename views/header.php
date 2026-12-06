@@ -27,8 +27,6 @@ $initial = $username !== '' ? mb_strtoupper(mb_substr($username, 0, 1)) : '?';
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.css"
     integrity="sha256-AWTc12F4bU4GqRtfkaV/Tgn6ZxlRNjBJnTsXVNtP4XM=" crossorigin="anonymous">
-
-  <link rel="stylesheet" href="/css/custom.css">
 </head>
 
 <body class="d-flex flex-column min-vh-100">
