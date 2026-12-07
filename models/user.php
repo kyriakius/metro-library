@@ -1,13 +1,34 @@
 <?php
 require_once __DIR__ . '/database.php';
 
+/**
+ * Represents a Metro Library user and manages account registration,
+ * authentication, and profile updates.
+ */
+
 class User
 {
+
+    /** @var string Account username */
     public string $username;
+
+    /** @var string Plaintext password prior to hashing */
     public string $password;
+
+    /** @var string User email address */
     public string $email;
+
+    /** @var int Role identifier (1 = Librarian, 2 = Member) */
     public int $user_type;
 
+    /**
+     * Initializes a new User instance with sanitized string fields.
+     *
+     * @param string $username  Chosen username.
+     * @param string $password  Raw password to be hashed on signup.
+     * @param string $email     User email address.
+     * @param int    $user_type Role ID (1 for Librarian, 2 for Member).
+     */
     public function __construct(string $username, string $password, string $email, int $user_type)
     {
         $this->username = trim($username);
@@ -16,6 +37,11 @@ class User
         $this->user_type = $user_type;
     }
 
+    /**
+     * Registers the user in the database if the username and email are unique.
+     *
+     * @return bool True on successful account creation, false if username or email is already taken.
+     */
     public function signup(): bool
     {
         $db = getDb();
@@ -41,6 +67,13 @@ class User
         return $stmt->execute();
     }
 
+    /**
+     * Authenticates a user by username or email and verifies their password hash.
+     *
+     * @param string $identifier Username or email address entered at sign-in.
+     * @param string $password   Plaintext password to verify.
+     * @return array|null Associative array with user_id, username, role_id, and avatar on success; null on failure.
+     */
     public static function signin(string $identifier, string $password): ?array
     {
         $db = getDb();
@@ -66,6 +99,13 @@ class User
         return null;
     }
 
+    /**
+     * Updates the stored profile avatar path for a given user.
+     *
+     * @param int    $userId     Unique user ID.
+     * @param string $avatarPath Public relative path to the uploaded avatar image.
+     * @return bool True if the update query succeeded, false otherwise.
+     */
     public static function updateAvatar(int $userId, string $avatarPath): bool
     {
         $db = getDb();

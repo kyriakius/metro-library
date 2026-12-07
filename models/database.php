@@ -4,6 +4,13 @@ const DB_USER = 'db';
 const DB_PASS = 'db';
 const DB_NAME = 'db';
 
+/**
+ * Returns a singleton MySQLi database connection configured with strict error reporting and UTF-8 encoding.
+ *
+ * @return mysqli Active database connection instance.
+ * @throws mysqli_sql_exception If the database connection fails.
+ */
+
 function getDb(): mysqli {
     static $conn = null;
 

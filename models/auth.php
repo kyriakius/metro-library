@@ -1,5 +1,12 @@
 <?php
 
+/**
+ * Ensures the current visitor is authenticated; otherwise redirects to the specified route.
+ *
+ * @param string $redirectTo Target URL path for unauthenticated users.
+ * @return void
+ */
+
 function requireLogin(string $redirectTo = '/signin'): void
 {
     if (!isset($_SESSION['lib_user'])) {
@@ -7,6 +14,13 @@ function requireLogin(string $redirectTo = '/signin'): void
         exit;
     }
 }
+
+/**
+ * Restricts route access to a specific role ID, rendering a 403 Forbidden page if unauthorized.
+ *
+ * @param int $allowedRoleId Required role identifier (1 for Librarian, 2 for Member).
+ * @return void
+ */
 
 function requireRole(int $allowedRoleId): void
 {

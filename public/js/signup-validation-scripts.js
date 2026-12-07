@@ -9,6 +9,11 @@ if (form) {
     // At least 8 characters, 1 letter, and 1 number
     const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
 
+    /**
+     * Validates the email input field and toggles Bootstrap validation classes.
+     *
+     * @returns {boolean} True if the email is non-empty and matches valid email syntax.
+     */
     function validateEmail() {
         if (email.validity.valueMissing) {
             emailFeedback.textContent = "Email is required.";
@@ -28,6 +33,11 @@ if (form) {
         }
     }
 
+    /**
+     * Checks that the password contains at least 8 characters, one letter, and one digit.
+     *
+     * @returns {boolean} True if the password satisfies the complexity pattern.
+     */
     function validatePassword() {
         const isValid = passwordRegex.test(password.value);
 
@@ -44,6 +54,12 @@ if (form) {
         return isValid;
     }
 
+    /**
+     * Verifies that the confirmation password matches the primary password and meets complexity rules.
+     *
+     * @param {boolean} [isSubmitting=false] Whether validation was triggered during form submission.
+     * @returns {boolean} True if the confirmation field matches a valid primary password.
+     */
     function validateConfirmPassword(isSubmitting = false) {
         const isPasswordValid = validatePassword();
 
