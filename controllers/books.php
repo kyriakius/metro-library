@@ -20,7 +20,7 @@ if ($catResult) {
 }
 
 // Build filtered catalog query using the updated columns
-$sql    = 'SELECT book_id, isbn, book_title, book_author, category, cover_image, book_status FROM books WHERE 1=1';
+$sql    = "SELECT book_id, isbn, book_title, book_author, category, cover_image, book_status FROM books WHERE book_status != 'deleted'";
 $types  = '';
 $params = [];
 
