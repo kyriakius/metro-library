@@ -67,7 +67,19 @@ switch ($path) {
     default:
         http_response_code(404);
         require __DIR__ . '/../views/header.php';
-        echo 'Page not found';
+        echo 
+        '<main class="flex-grow-1 d-flex align-items-center">
+            <section class="container my-5" style="max-width: 500px;">
+                <div class="card shadow-sm text-center p-4 p-md-5">
+                    <p class="text-secondary mb-4">
+                        Page not found
+                    </p>
+                    <div>
+                        <a href="/dashboard" class="btn btn-primary btn-sm">Back to Dashboard</a>
+                    </div>
+                </div>
+            </section>
+        </main>';
         require __DIR__ . '/../views/footer.php';
         break;
 }

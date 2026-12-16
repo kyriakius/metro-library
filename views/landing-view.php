@@ -65,7 +65,9 @@
                 <div id="hours" class="col-12 col-lg-4 bg-light p-4 p-md-5 d-flex flex-column justify-content-center">
                     <h4 class="fw-bold mb-2">Visit Metro Library</h4>
                     <p class="text-body-secondary mb-1">Sorou 74, Marousi</p>
+                    <p class="text-body-secondary mb-1">Tel: +302101234567</p>
                     <p class="text-body-secondary mb-4">Open Mon – Sat: 9:00 – 20:00</p>
+                    
                     <div>
                         <a href="tel:+302101234567" class="btn btn-primary btn-sm">Call Front Desk</a>
                     </div>
