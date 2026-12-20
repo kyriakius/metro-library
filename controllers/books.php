@@ -2,7 +2,6 @@
 require_once __DIR__ . '/../models/auth.php';
 require_once __DIR__ . '/../models/database.php';
 
-requireLogin('/');
 
 $db = getDb();
 
@@ -12,7 +11,7 @@ $availableOnly = isset($_GET['available']) && $_GET['available'] === '1';
 
 // Fetch distinct categories for the filter dropdown
 $categories = [];
-$catResult  = $db->query("SELECT DISTINCT category FROM books WHERE category IS NOT NULL AND category != '' ORDER BY category ASC");
+$catResult  = $db->query("SELECT DISTINCT category FROM books WHERE category IS NOT NULL AND category != 'deleted' ORDER BY category ASC");
 if ($catResult) {
     while ($row = $catResult->fetch_assoc()) {
         $categories[] = $row['category'];

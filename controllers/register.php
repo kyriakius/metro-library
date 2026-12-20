@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../models/user.php';
 
 if (isset($_SESSION['lib_user'])) {
-    header('Location: /');
+    header('Location: /dashboard');
     exit;
 }
 

@@ -10,8 +10,8 @@ const DB_NAME = 'db';
  * @return mysqli Active database connection instance.
  * @throws mysqli_sql_exception If the database connection fails.
  */
-
-function getDb(): mysqli {
+function getDb(): mysqli
+{
     static $conn = null;
 
     if ($conn === null) {

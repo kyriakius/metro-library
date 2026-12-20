@@ -5,7 +5,6 @@ require_once __DIR__ . '/database.php';
  * Represents a Metro Library user and manages account registration,
  * authentication, and profile updates.
  */
-
 class User
 {
 

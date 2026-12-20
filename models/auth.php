@@ -6,7 +6,6 @@
  * @param string $redirectTo Target URL path for unauthenticated users.
  * @return void
  */
-
 function requireLogin(string $redirectTo = '/signin'): void
 {
     if (!isset($_SESSION['lib_user'])) {
@@ -21,7 +20,6 @@ function requireLogin(string $redirectTo = '/signin'): void
  * @param int $allowedRoleId Required role identifier (1 for Librarian, 2 for Member).
  * @return void
  */
-
 function requireRole(int $allowedRoleId): void
 {
     requireLogin('/signin');

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  
+  <rect x="5" y="2" width="22" height="26" rx="2" fill="#9e1b32" />
+  
+  
+  <path d="M7 2h2v26H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#7a1224" />
+  
+  
+  <rect x="9" y="22" width="18" height="4" fill="#faf9f6" />
+  <line x1="10" y1="24" x2="26" y2="24" stroke="#dfdcd5" stroke-width="1" />
+  
+  
+  <path d="M19 22h5v8l-2.5-2-2.5 2v-8z" fill="#d4a359" />
+</svg>
